@@ -1,9 +1,9 @@
 # To-Do App in React
 
-My Week 2 to-do app (plain HTML, CSS and JavaScript) converted to React with Vite, for the SDM Technology internship.
+My Week 2 to-do app (plain HTML, CSS and JavaScript) converted to React with Vite, then extended with React Router, for the SDM Technology internship (Week 3).
 
 ## Run it
-Needs Node.js 20.19+ or 22.12+.
+Needs Node.js 22.22+ (or a newer version).
 
 ```bash
 npm install
@@ -12,24 +12,28 @@ npm run dev
 
 Then open the address it prints (usually http://localhost:5173).
 
-## Features
-- Add a task (empty input shows an error)
-- Mark a task complete, or delete it
-- Filter: All / Active / Completed
-- Clear completed tasks
-- Tasks stay after a page refresh (localStorage)
+## Pages
+| Address | Page | What it shows |
+|---|---|---|
+| `/` | Tasks | Add, complete, filter and delete tasks |
+| `/stats` | Stats | Total, active and completed counts with a progress bar |
+| `/about` | About | What the app is and how it is built |
 
-## Components
-| Component | Job | Props | State |
-|---|---|---|---|
-| `App` | Holds the shared data and the functions that change it | none | `todos`, `filter` |
-| `TodoForm` | Input box, Add button, empty-input error | `onAdd` | `text`, `error` |
-| `FilterBar` | All / Active / Completed buttons | `current`, `onChange` | none |
-| `TodoList` | Shows the tasks or the empty message | `todos`, `onToggle`, `onDelete` | none |
-| `TodoItem` | One task | `todo`, `onToggle`, `onDelete` | none |
-| `TodoFooter` | Items left, Clear completed | `remaining`, `hasCompleted`, `onClearCompleted` | none |
+Any other address shows a "Page not found" message.
 
-## What changed from the plain JavaScript version
-- `createElement` and the manual `render()` function are replaced by JSX. React re-renders when state changes.
-- Data goes down through props, and child components report back by calling functions passed as props.
-- `useEffect` saves to localStorage whenever `todos` changes.
+## How hooks are used
+| Hook | Where | Why |
+|---|---|---|
+| `useState` | `useTodos` | The tasks. Used by `App`, because both Tasks and Stats need them |
+| `useState` | `TasksPage` | The selected filter |
+| `useState` | `TodoForm` | The typed text and the error message |
+| `useEffect` | `useTodos` | Saves to localStorage when `todos` changes |
+| `useEffect` | `usePageTitle` | Updates the browser tab title when the page changes |
+| `useRef` | `TodoForm` | Puts the cursor back in the box after adding |
+
+Counts and the filtered list are calculated while rendering, so they need no state or effect.
+
+## Folders
+- `src/pages`: one component per page
+- `src/components`: smaller parts used by the pages
+- `src/hooks`: `useTodos`, `usePageTitle` and the localStorage helpers

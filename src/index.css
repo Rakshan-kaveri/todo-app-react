@@ -43,6 +43,7 @@ body {
 
 .todo-form input {
   flex: 1;
+  min-width: 0; /* lets the box shrink on small phones */
   padding: 10px 12px;
   font-size: 1rem;
   border: 1px solid #cfd6df;
@@ -194,4 +195,82 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+/* Page navigation */
+.navbar {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 12px;
+}
+
+.navbar a {
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: #3e4c59;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  background: #dde3ec;
+}
+
+.navbar a.active {
+  color: #2b4c7e;
+  font-weight: 600;
+  background: #ffffff;
+}
+
+/* Stats page */
+.stats {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.stats div {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 10px;
+  border: 1px solid #edf0f4;
+  border-radius: 8px;
+}
+
+.stats dt {
+  font-size: 0.8rem;
+  color: #6b7785;
+}
+
+.stats dd {
+  font-size: 1.6rem;
+  color: #2b4c7e;
+}
+
+.progress-label {
+  font-size: 0.9rem;
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-top: 6px;
+  accent-color: #2b4c7e;
+}
+
+/* About and Page not found */
+.about {
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+.about ul {
+  margin: 10px 0 0 20px;
+}
+
+.about a,
+.empty-message a {
+  color: #2b4c7e;
 }
